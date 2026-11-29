@@ -5,43 +5,41 @@ class LocalTaskRepository implements TaskRepository {
   final List<Task> _tasks = [
     const Task(
       id: 1,
-      title: 'Configurar entorno Flutter',
+      title: 'Definir modelo de datos Task',
       description:
-          'Validar SDK, dependencias y conexión ADB con el dispositivo',
+          'Incluir id, title, description, priority, isCompleted y userId',
       priority: 'Alta',
       isCompleted: true,
       userId: 1,
     ),
     const Task(
       id: 2,
-      title: 'Definir modelo de datos Task',
-      description: 'Incluir identificador, prioridad, estado y userId',
+      title: 'Mapear control de estados en MGID',
+      description: 'Verificar esceta, cita y paros de mantenimiento',
       priority: 'Alta',
       isCompleted: false,
       userId: 1,
     ),
     const Task(
       id: 3,
-      title: 'Implementar rutas con GoRouter',
-      description: 'Configurar navegación declarativa entre listado y detalle',
+      title: 'Configurar rutas declarativas con GoRouter',
+      description: 'Conectar ruta principal y detalle por ID',
       priority: 'Media',
       isCompleted: false,
       userId: 1,
     ),
     const Task(
       id: 4,
-      title: 'Separar capas con MVVM',
-      description:
-          'Desacoplar vistas, ViewModel y repositorio mediante Provider',
-      priority: 'Alta',
+      title: 'Implementar ChangeNotifier en TasksViewModel',
+      description: 'Separar lógica de estado de los widgets',
+      priority: 'Media',
       isCompleted: false,
       userId: 1,
     ),
     const Task(
       id: 5,
-      title: 'Documentar alcance en README',
-      description:
-          'Redactar historias de usuario, criterios y endpoints previstos',
+      title: 'Verificar anšlisis estático y formato',
+      description: 'Ejecutar dart format y flutter analyze',
       priority: 'Baja',
       isCompleted: false,
       userId: 1,
@@ -56,5 +54,34 @@ class LocalTaskRepository implements TaskRepository {
     final index = _tasks.indexWhere((item) => item.id == task.id);
     if (index == -1) return;
     _tasks[index] = task;
+  }
+
+  @override
+  Future<Task> createTask(
+    String title,
+    String description,
+    String priority,
+  ) async {
+    final nextId = _tasks.isEmpty
+        ? 1
+        : _tasks.map((task) => task.id).reduce((a, b) => a > b ? a : b) + 1;
+    final task = Task(
+      id: nextId,
+      title: title,
+      description: description,
+      priority: priority,
+      isCompleted: false,
+      userId: 1,
+    );
+    _tasks.add(task);
+    return task;
+  }
+
+  @override
+  Future<void> updateTask(Task task) async => save(task);
+
+  @override
+  Future<void> deleteTask(int id) async {
+    _tasks.removeWhere((task) => task.id == id);
   }
 }

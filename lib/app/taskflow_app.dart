@@ -6,6 +6,7 @@ import '../features/tasks/presentation/task_form_screen.dart';
 import '../features/tasks/presentation/task_list_screen.dart';
 
 final _router = GoRouter(
+  initialLocation: '/',
   routes: [
     GoRoute(
       path: '/',

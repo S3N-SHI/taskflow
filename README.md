@@ -63,3 +63,9 @@ DELETE /tasks/:id eliminar tarea
 * **Validación:** Form con GlobalKey<FormState> valida que el título no esté vacío y tenga al menos 3 caracteres con mensajes personalizados.
 * **Campos:** Título obligatorio, descripción opcional, selector DropdownButtonFormField de prioridad (Alta, Media, Baja) y selector opcional de fecha límite mediante showDatePicker.
 * **Flujo de retorno:** Al guardar, context.pop(draft) devuelve el borrador TaskDraft a la pantalla de lista y muestra confirmación en SnackBar; Cancelar regresa sin emitir mensaje.
+
+## Operaciones CRUD (Sesión 10)
+* **POST (/todos):** Crea nuevas tareas enviando el cuerpo JSON y las añade al listado tras recibir confirmación HTTP.
+* **PATCH (/todos/:id):** Actualiza el título de una tarea existente desde la pantalla de detalle.
+* **DELETE (/todos/:id):** Elimina la tarea tras confirmar en un AlertDialog.
+* **Persistencia simulada:** JSONPlaceholder responde con éxito a POST, PATCH y DELETE, pero no persiste los cambios en su base de datos; al recargar o reiniciar la app, los datos vuelven a su estado original.
