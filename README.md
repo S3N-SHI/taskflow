@@ -69,3 +69,8 @@ DELETE /tasks/:id eliminar tarea
 * **PATCH (/todos/:id):** Actualiza el título de una tarea existente desde la pantalla de detalle.
 * **DELETE (/todos/:id):** Elimina la tarea tras confirmar en un AlertDialog.
 * **Persistencia simulada:** JSONPlaceholder responde con éxito a POST, PATCH y DELETE, pero no persiste los cambios en su base de datos; al recargar o reiniciar la app, los datos vuelven a su estado original.
+
+## Manejo de errores y resiliencia (Sesión 11)
+* **Excepción de dominio (TaskFailure):** Traduce DioException y FormatException en mensajes comprensibles (Revisa tu conexión a internet., El servidor tardó demasiado., La API respondió con HTTP 404.) ocultando detalles técnicos en consola.
+* **Prevención de envíos duplicados (isSaving):** Deshabilita los botones de creación, edición y eliminación mientras una solicitud HTTP está en curso y restaura su estado en inally.
+* **Recuperación:** El usuario puede reintentar la carga desde el botón Reintentar sin dejar la pantalla bloqueada.
