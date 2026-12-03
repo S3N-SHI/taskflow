@@ -53,7 +53,8 @@ class TaskDetailScreen extends StatelessWidget {
               } catch (_) {
                 if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('No se pudo eliminar la tarea')),
+                    const SnackBar(
+                        content: Text('No se pudo eliminar la tarea')),
                   );
                 }
               }
@@ -88,14 +89,15 @@ class TaskDetailScreen extends StatelessWidget {
             const SizedBox(height: 12),
             ElevatedButton(
               onPressed: () async {
-                final controller = TextEditingController(text: task.title);
+                var draftTitle = task.title;
                 final newTitle = await showDialog<String>(
                   context: context,
                   builder: (dialogContext) => AlertDialog(
                     title: const Text('Editar título'),
-                    content: TextField(
-                      controller: controller,
+                    content: TextFormField(
+                      initialValue: task.title,
                       decoration: const InputDecoration(labelText: 'Título'),
+                      onChanged: (value) => draftTitle = value,
                     ),
                     actions: [
                       TextButton(
@@ -105,15 +107,16 @@ class TaskDetailScreen extends StatelessWidget {
                       FilledButton(
                         onPressed: () => Navigator.pop(
                           dialogContext,
-                          controller.text.trim(),
+                          draftTitle.trim(),
                         ),
                         child: const Text('Guardar'),
                       ),
                     ],
                   ),
                 );
-                controller.dispose();
-                if (!context.mounted || newTitle == null || newTitle.length < 3) {
+                if (!context.mounted ||
+                    newTitle == null ||
+                    newTitle.length < 3) {
                   return;
                 }
                 try {
