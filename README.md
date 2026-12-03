@@ -74,3 +74,9 @@ DELETE /tasks/:id eliminar tarea
 * **Excepción de dominio (TaskFailure):** Traduce DioException y FormatException en mensajes comprensibles (Revisa tu conexión a internet., El servidor tardó demasiado., La API respondió con HTTP 404.) ocultando detalles técnicos en consola.
 * **Prevención de envíos duplicados (isSaving):** Deshabilita los botones de creación, edición y eliminación mientras una solicitud HTTP está en curso y restaura su estado en inally.
 * **Recuperación:** El usuario puede reintentar la carga desde el botón Reintentar sin dejar la pantalla bloqueada.
+
+## Pruebas automatizadas (Sesión 12)
+* **Modelo (	est/task_model_test.dart):** Verifica el mapeo de Task.fromJson y los valores por defecto en campos ausentes.
+* **Repositorio simulado (	est/fake_task_repository.dart):** Implementación en memoria de TaskRepository que permite probar escenarios deterministas sin conexión a internet.
+* **ViewModel (	est/tasks_view_model_test.dart):** Comprueba los estados de lista vacía y captura de errores de dominio (TaskFailure).
+* **Widgets (	est/task_widgets_test.dart):** Valida que el formulario exija un título obligatorio y que la lista renderice los estados vacío y de error con opción de reintento.
