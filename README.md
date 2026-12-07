@@ -80,3 +80,7 @@ DELETE /tasks/:id eliminar tarea
 * **Repositorio simulado (	est/fake_task_repository.dart):** Implementación en memoria de TaskRepository que permite probar escenarios deterministas sin conexión a internet.
 * **ViewModel (	est/tasks_view_model_test.dart):** Comprueba los estados de lista vacía y captura de errores de dominio (TaskFailure).
 * **Widgets (	est/task_widgets_test.dart):** Valida que el formulario exija un título obligatorio y que la lista renderice los estados vacío y de error con opción de reintento.
+
+## Preferencias locales (Sesión 13)
+* **Almacenamiento clave-valor (shared_preferences):** UserPreferences usa SharedPreferencesAsync con la clave user_name para guardar y recuperar el nombre mostrado del usuario.
+* **Alcance de seguridad:** Se trata exclusivamente de una preferencia local de interfaz y no de una sesión autenticada ni un token de seguridad.
