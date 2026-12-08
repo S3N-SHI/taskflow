@@ -84,3 +84,8 @@ DELETE /tasks/:id eliminar tarea
 ## Preferencias locales (Sesión 13)
 * **Almacenamiento clave-valor (shared_preferences):** UserPreferences usa SharedPreferencesAsync con la clave user_name para guardar y recuperar el nombre mostrado del usuario.
 * **Alcance de seguridad:** Se trata exclusivamente de una preferencia local de interfaz y no de una sesión autenticada ni un token de seguridad.
+
+## Búsqueda, filtros y accesibilidad (Sesión 14)
+* **Lista derivada (isibleTasks):** Filtra por coincidencia de texto en el título (sin distinguir mayúsculas) y por estado pendiente (onlyPending) sin alterar la lista original _tasks.
+* **Controles dedicados (TaskSearchControls):** Conserva el texto de búsqueda con TextEditingController y limpia tanto el campo como los filtros mediante Limpiar filtros.
+* **Accesibilidad:** Todos los botones de icono incluyen 	ooltip, los iconos de estado cuentan con semanticLabel y el estado se comunica también mediante texto explícito.
